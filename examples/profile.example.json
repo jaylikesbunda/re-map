@@ -1,0 +1,8 @@
+{
+  "note": "Named global RVAs for readable command lines. Values accept decimal or 0x-prefixed strings. Use with: remap --profile profile.json callsites <offset> --refs-global <name>",
+  "globals": {
+    "device": "0x1000",
+    "frame_context": "0x2000",
+    "config_blob": 8192
+  }
+}

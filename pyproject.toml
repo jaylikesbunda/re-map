@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "remap-re"
+version = "0.1.0"
+description = "Static x64 PE indexing, AOB scanning, binary diffing, value tracing, and MCP tooling"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "re-map contributors" }]
+keywords = [
+    "reverse-engineering",
+    "pe",
+    "x64",
+    "disassembly",
+    "capstone",
+    "sqlite",
+    "mcp",
+    "static-analysis",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Disassemblers",
+]
+dependencies = [
+    "pefile>=2023.2.7",
+    "capstone>=5.0.1",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+ghidra = ["pyghidra>=2.0"]
+speed = ["numpy>=1.24"]
+dev = ["pytest>=8", "build>=1.0"]
+
+[project.scripts]
+remap = "remap.cli:main"
+remap-mcp = "remap.mcp_server:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["remap"]

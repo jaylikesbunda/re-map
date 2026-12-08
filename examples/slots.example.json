@@ -1,0 +1,24 @@
+{
+  "note": "Generic COM-like dispatch slot profile. Offsets are byte offsets from the start of the object's function-pointer table. A call site proves only the offset, so every candidate is reported; this file never asserts a runtime type.",
+  "interfaces": {
+    "IExampleSurface": {
+      "slots": [
+        {"offset": 0, "slot": 0, "name": "QueryInterface", "note": "identifier and out-pointer"},
+        {"offset": 8, "slot": 1, "name": "AddRef", "note": ""},
+        {"offset": 16, "slot": 2, "name": "Release", "note": ""},
+        {"offset": 24, "slot": 3, "name": "Configure", "note": "descriptor pointer and flags"},
+        {"offset": 32, "slot": 4, "name": "Acquire", "note": "name, descriptor, out handle"},
+        {"offset": 40, "slot": 5, "name": "Release2", "note": "alternate release slot on newer layouts"}
+      ]
+    },
+    "IExampleQueue": {
+      "slots": [
+        {"offset": 0, "slot": 0, "name": "QueryInterface", "note": ""},
+        {"offset": 8, "slot": 1, "name": "AddRef", "note": ""},
+        {"offset": 16, "slot": 2, "name": "Release", "note": ""},
+        {"offset": 24, "slot": 3, "name": "Submit", "note": "batch pointer, count, flags"},
+        {"offset": 32, "slot": 4, "name": "Signal", "note": "fence pointer and value"}
+      ]
+    }
+  }
+}
